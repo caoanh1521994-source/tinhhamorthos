@@ -2,8 +2,8 @@
 window.SHIP3D = (function () {
   if (!window.THREE) return null;
   const T = THREE;
-  const NAME = { train: 'Mô phỏng', lab: 'Tách lớp', ch1: 'K1 · Động cơ', ch2: 'K2 · Trung tuyến', ch3: 'K3 · Quan sát', ch4: 'K4 · Tiếp tuyến', ch5: 'K5 · Đường kính', tk: 'Xưởng Thiết Kế' };
-  const SHORT = { train: 'MP', lab: 'TL', ch1: 'K1', ch2: 'K2', ch3: 'K3', ch4: 'K4', ch5: 'K5', tk: 'TK' };
+  const NAME = { train: 'Mô phỏng', lab: 'Tách lớp', ch1: 'Giữa HKI', ch2: 'Cuối HKI', ch3: 'Giữa HKII', ch4: 'Cuối HKII', ch5: 'Sổ tay', tk: 'Xưởng Thiết Kế' };
+  const SHORT = { train: 'MP', lab: 'TL', ch1: 'GHKI', ch2: 'CHKI', ch3: 'GHKII', ch4: 'CHKII', ch5: 'Sổ tay', tk: 'TK' };
   const COL = { train: 0xff4f9a, ch1: 0xff8a3d, ch2: 0x3fe0c5, ch3: 0xffc24d, ch4: 0x4fb4ff, ch5: 0xb26bff, lab: 0x7dffb0, tk: 0x6fe3f5 };
   const RED = 0xff2a4a, DIM = 0x3c4258;
   // vị trí nhãn so với điểm neo (px trên khung rộng 980)

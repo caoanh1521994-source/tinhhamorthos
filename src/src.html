@@ -1,4 +1,5 @@
 <title>Tinh hạm Orthos</title>
+<meta name="claude:search" content="Game ôn Hình học 9 theo sách Tư duy hình học 9: học sinh sửa tàu vũ trụ 3D bằng cách gắn thẻ kiến thức vào chuỗi chứng minh. 60 bài xếp theo giữa HKI, cuối HKI, giữa HKII, cuối HKII; có Sổ tay bài toán phụ và Xưởng thiết kế dựng hình động. Giao diện tối, khoang tàu ban đêm.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Lexend:wght@300;400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap">
@@ -353,15 +354,33 @@ body.gv .hud{box-shadow:inset 0 -2px 0 #ffb547}
 .gvnote .btn{margin-left:6px}
 .sobai{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px}
 .soe{border-top:1px solid var(--line);padding:8px 0}.soe ol{margin:6px 0 0;padding-left:22px;line-height:1.55}.soe li{margin:4px 0}
+/* chia theo kì + sổ tay bài toán phụ */
+.kitabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.kitabs button{display:grid;align-content:center;gap:2px;justify-items:center;min-height:52px;padding:8px 6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer}
+.kitabs b{font-family:var(--f-display);font-size:16px}.kitabs span{font-size:12px;color:var(--muted)}
+.kitabs .on{border-color:var(--holo);box-shadow:0 0 0 1px var(--holo)}.kitabs .on b{color:var(--holo)}
+@media (max-width:520px){.kitabs span{display:none}.kitabs b{font-size:14px}}
+.kinhom{margin-top:22px}.kinhom>h3{font-size:19px}
+.mhd{margin-top:8px;font-size:14px}.mhd summary{cursor:pointer;color:var(--holo);padding:4px 0}.mhd ul,.mhd ol{margin:4px 0;padding-left:22px;line-height:1.6;font-size:15px}.mhd li{margin:3px 0}.mhd p{margin:4px 0}
+.ste{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.ste[open]{border-color:#46589a}
+.ste>summary{cursor:pointer;padding:12px 14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;list-style:none}.ste>summary::-webkit-details-marker{display:none}
+.ste>summary b{font-family:var(--f-display);font-size:18px;flex:1 1 240px}.ste>summary b::after{content:" ▾";color:var(--muted);font-size:14px}.ste[open]>summary b::after{content:" ▴"}
+.stl{flex-basis:100%;font-size:12.5px;color:var(--muted)}.ste.chinh .stl{color:var(--amber)}.ste.kt .stl{color:var(--ok)}
+.steb{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;padding:0 14px 14px}@media (max-width:720px){.steb{grid-template-columns:minmax(0,1fr)}}
+.stf{display:grid;gap:8px;align-content:start}.stf img{width:100%;max-width:340px;justify-self:center;background:#fff;border-radius:6px;padding:6px}
+.stc p{margin:0 0 10px;line-height:1.6}.stc .phb{font-size:16px}.stc .lab{display:block;font-family:var(--f-display);font-weight:700;font-size:12px;color:var(--amber)}
+.sthoi{border-top:1px solid var(--line);padding-top:10px;margin-top:6px}.sthoi p{margin:4px 0 8px}.sthoi .tkopt{min-height:48px;align-items:center}.stsai{border-color:var(--bad)}.stx{color:var(--bad);border-color:var(--bad)}
+.stap{margin-top:14px}.stap .mlist{margin-top:8px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
 <div class="hud"><div class="in">
   <div class="brand" id="home" role="button" tabindex="0"><i></i>Tinh hạm Orthos</div>
   <div class="stat"><span class="gem"></span><b id="gems">0</b>&nbsp;tinh thể</div>
-  <div class="stat">Thẻ <b id="ncards">0</b>/45</div>
-  <div class="stat">Mô-đun <b id="nfix">0</b>/42</div>
+  <div class="stat">Thẻ <b id="ncards">0</b>/<span id="tcards"></span></div>
+  <div class="stat">Mô-đun <b id="nfix">0</b>/<span id="tfix"></span></div>
   <nav>
+    <button class="btn sm" id="bST">Sổ tay bài toán phụ</button>
     <button class="btn sm" id="bCards">Bộ sưu tập</button>
     <button class="btn sm amb" id="bShop">Máy in thẻ</button>
     <button class="btn sm" id="bMus" aria-pressed="false">Nhạc: tắt</button>
@@ -375,6 +394,9 @@ body.gv .hud{box-shadow:inset 0 -2px 0 #ffb547}
 
 <script>
 /*DATA*/
+</script>
+<script>
+/*SACH*/
 </script>
 <script>
 /*THREE*/
@@ -401,12 +423,13 @@ const RARN = { 1:'Bậc 1', 2:'Bậc 2', 3:'Bậc 3', 4:'Bậc 4' };
 const STARTER = G.cards.filter(c => 'GVKP'.includes(c.nhom)).map(c => c.id);
 const ZONES = [
   { key:'train', ten:'Phòng Mô Phỏng', sub:'Huấn luyện kỹ sư tập sự – làm quen Máy Lắp Ráp', ids:['2.4'] },
-  { key:'lab', ten:'Phòng Thí Nghiệm Tách Lớp', sub:'8 ví dụ mẫu – bóc lớp hình để lấy 7 bản thiết kế huyền thoại (thẻ B)', ids:G.vdOrder },
+  ...G.ki.map((k,i) => ({ key:'ch'+(i+1), ki:i, ten:k.ten, sub:['Khoang Động Cơ','Trạm Trung Chuyển','Đài Quan Sát','Cánh Điều Hướng'][i]+' – các bài '+(i===3?'đề cuối HKII và đề vào lớp 10':'đề '+k.ky[0]), ids:G.missions.filter(m=>k.ky.includes(m.ky)).map(m=>m.id) })),
+  { key:'ch5', st:true, ten:'Sổ Tay Bài Toán Phụ', sub:'Ba bài toán phụ, các bài mở rộng, kỹ thuật trực tâm ẩn – xếp theo bốn kì', ids:G.st.filter(e=>e.the).map(e=>e.the) },
+  { key:'lab', ten:'Phòng Thí Nghiệm Tách Lớp', sub:'8 ví dụ mẫu – bóc lớp hình để thấy bài toán phụ, xếp từ giữa HKI đến đề vào 10', ids:G.vdOrder },
   { key:'tk', ten:'Xưởng Thiết Kế', sub:'Dựng bản vẽ hình động: chọn đúng lệnh dựng, kéo thử, quan sát', ids:TK.PROB.map(p=>p.id), tk:true },
-  ...G.sectors.map(s => ({ key:'ch'+s.so, so:s.so, ten:['Khoang Động Cơ Vuông Góc','Trạm Trung Tuyến','Đài Quan Sát Nội Tiếp','Cánh Tiếp Tuyến','Lõi Đường Kính'][s.so-1], sub:s.ten, mota:s.mota, y:s.y, ids:s.bai })),
 ];
 const LS = 'orthos-v1';
-const fresh = () => ({ gems:150, cards:Object.fromEntries(STARTER.map(id=>[id,1])), done:{}, tk:{}, xp:{}, buddy:null, so:{}, sw:'ggm', intro:false, snd:false });
+const fresh = () => ({ gems:150, cards:Object.fromEntries(STARTER.map(id=>[id,1])), done:{}, tk:{}, xp:{}, buddy:null, so:{}, st:{}, sw:'ggm', intro:false, snd:false });
 let S = fresh();
 const load = () => { try { const t = localStorage.getItem(LS); if (t) S = Object.assign(fresh(), JSON.parse(t)); } catch(e){} };
 const save = () => { if(GV) return; try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e){} };
@@ -431,14 +454,14 @@ function gvPanel(){
     $('#gvf').onsubmit=e=>{ e.preventDefault(); if(sha256('tinhhamorthos:'+$('#gvp').value.trim())===TEACHER_HASH){ GV=true; try{ sessionStorage.setItem('orthos-gv','1'); }catch(e){} closeOv(); sOk(); toast('Đã bật chế độ giáo viên'); render(); } else { sBad(); $('#gve').textContent='✗ Sai mật khẩu'; $('#gvp').select(); } };
     return; }
   overlay(`<div class="eyebrow">Chế độ giáo viên · đang bật</div><h2>Kiểm tra toàn bộ game</h2>
-    <ul style="margin:0;padding-left:20px;line-height:1.7"><li>Mọi khoang, mọi bài (kể cả ví dụ mẫu theo thứ tự) đều mở.</li><li>Có đủ 45 thẻ trong khay và bộ sưu tập.</li><li>Trong mỗi bài có nút <b>Đáp án GV</b>, <b>Điền đáp án</b> (bước 2) và <b>Tự lắp</b> (bước 3).</li><li>Xưởng Thiết Kế đánh dấu sẵn lệnh dựng đúng.</li><li>Không ghi vào tiến độ học sinh; thoát ra là trở lại đúng tiến độ cũ.</li></ul>
+    <ul style="margin:0;padding-left:20px;line-height:1.7"><li>Mọi khoang, mọi bài (kể cả ví dụ mẫu theo thứ tự) đều mở; Sổ tay hiện sẵn đáp án câu kiểm tra.</li><li>Có đủ ${G.cards.length} thẻ trong khay và bộ sưu tập.</li><li>Trong mỗi bài có nút <b>Đáp án GV</b>, <b>Điền đáp án</b> (bước 2) và <b>Tự lắp</b> (bước 3).</li><li>Xưởng Thiết Kế đánh dấu sẵn lệnh dựng đúng.</li><li>Không ghi vào tiến độ học sinh; thoát ra là trở lại đúng tiến độ cũ.</li></ul>
     <div class="row"><button class="btn amb" id="gvx">Thoát chế độ giáo viên</button><span class="sp"></span><button class="btn" id="cl">Đóng</button></div>`);
   $('#cl').onclick=closeOv;
   $('#gvx').onclick=()=>{ GV=false; try{ sessionStorage.removeItem('orthos-gv'); }catch(e){} S=fresh(); load(); M=null; closeOv(); toast('Đã thoát chế độ giáo viên'); go({v:'map'}); };
 }
 function gvKey(m){
   const d=m.deep;
-  overlay(`<div class="eyebrow">Đáp án giáo viên · Bài ${m.id}</div><h2 style="margin:0">${esc(m.kl)}</h2>
+  overlay(`<div class="eyebrow">Đáp án giáo viên · ${tenBai(m)}</div><h2 style="margin:0">${esc(m.kl)}</h2>
     <div class="gtkl"><span class="lb gt">GT</span><ul>${m.gt.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><span class="lb kl">KL</span><ul><li>${esc(m.kl)}</li></ul></div>
     <div class="eyebrow">Bước 2 · Nạp / loại thẻ</div>
     <ol class="gvl">${m.inputs.map(x=>`<li><b class="${x.keep?'k':'x'}">${x.keep?'✓ NẠP':'✗ LOẠI'}</b> ${(x.code||'').split(/\s*,\s*/).filter(Boolean).map(badge).join('')} ${esc(x.text)}${!x.keep&&x.why?`<br><span class="muted">Loại vì: ${esc(x.why)}</span>`:''}</li>`).join('')}</ol>
@@ -451,6 +474,7 @@ function gvKey(m){
 }
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tenBai = m => (m.id[0]==='V' ? 'Ví dụ ' : 'Bài ') + m.id.replace('V','');
 const own = id => GV || (S.cards[id]||0) > 0;
 const ownedCount = () => G.cards.filter(c => own(c.id)).length;
 // ---------- pet
@@ -458,7 +482,7 @@ const pXP = id => (S.xp&&S.xp[id])||0;
 const pSt = id => PETS.stageOf(id, pXP(id));
 const pName = id => PETS.info(id).name;
 const pSVG = (id, o) => PETS.svg(id, pSt(id), o);
-const buddyId = () => (S.buddy&&own(S.buddy)) ? S.buddy : (G.cards.find(c=>own(c.id))||{}).id;
+const buddyId = () => (S.buddy&&CARD[S.buddy]&&own(S.buddy)) ? S.buddy : (G.cards.find(c=>own(c.id))||{}).id;
 function petPop(id, from, txt){ try{ const r=from&&from.getBoundingClientRect?from.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0}; const d=document.createElement('div'); d.className='petpop'; d.style.left=(r.left+r.width/2)+'px'; d.style.top=(r.top)+'px'; d.style.setProperty('--c', PETS.info(id).c);
   d.innerHTML=`<span class="ring"></span>${pSVG(id)}<b>${txt||pName(id)+' xuất chiêu!'}</b>`; document.body.appendChild(d); setTimeout(()=>d.remove(),1300); }catch(e){} }
 function petGain(id, from){ S.xp=S.xp||{}; const before=pSt(id); S.xp[id]=pXP(id)+1; save(); petPop(id, from); const after=pSt(id);
@@ -504,26 +528,26 @@ const badge = id => { const c=CARD[id]; return c?`<span class="badge" style="${c
 const bot = botSVG();
 const say = (t, who='PÔLYA-7') => `<div class="say">${bot}<p><b>${who}</b><br>${t}</p></div>`;
 function toast(t){ document.querySelectorAll('.toast').forEach(x=>x.remove()); const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2200); }
-function hud(){ $('#gems').textContent=S.gems; $('#ncards').textContent=ownedCount(); $('#nfix').textContent=Object.keys(S.done).length; $('#bSnd').textContent='Hiệu ứng: '+(S.snd?'bật':'tắt'); $('#bMus').textContent='Nhạc: '+(S.music?'bật':'tắt'); $('#bMus').setAttribute('aria-pressed', !!S.music); $('#bSnd').setAttribute('aria-pressed', S.snd);  const gb=$('#bGV'); if(gb){ gb.textContent=GV?'GV: đang bật':'Giáo viên'; gb.classList.toggle('amb',GV); } document.body.classList.toggle('gv',GV); }
+function hud(){ $('#gems').textContent=S.gems; $('#tcards').textContent=G.cards.length; $('#tfix').textContent=G.missions.length; $('#ncards').textContent=ownedCount(); $('#nfix').textContent=Object.keys(S.done).length; $('#bSnd').textContent='Hiệu ứng: '+(S.snd?'bật':'tắt'); $('#bMus').textContent='Nhạc: '+(S.music?'bật':'tắt'); $('#bMus').setAttribute('aria-pressed', !!S.music); $('#bSnd').setAttribute('aria-pressed', S.snd);  const gb=$('#bGV'); if(gb){ gb.textContent=GV?'GV: đang bật':'Giáo viên'; gb.classList.toggle('amb',GV); } document.body.classList.toggle('gv',GV); }
 const stars = n => `<span class="stars">${[1,2,3].map(i=>i<=n?'★':'<span class="off">★</span>').join('')}</span>`;
 function overlay(html, wide){ $('#ov').innerHTML=`<div class="ov"><div class="box ${wide?'wide':''}">${html}</div></div>`; }
 const closeOv = () => { $('#ov').innerHTML=''; };
 
 // ---------- trạng thái mở khoá
 const trained = () => !!S.done['2.4'];
-function zoneOpen(z){ return GV || z.key==='train' || z.key==='tk' || trained(); }
-const zDone = z => z.tk ? z.ids.filter(id=>S.tk&&S.tk[id]).length : z.ids.filter(id=>S.done[id]).length;
-function openZone(k){ const z=ZONES.find(x=>x.key===k); if(!zoneOpen(z)){ toast('Hoàn thành Phòng Mô Phỏng trước'); return; } go(z.tk?{v:'design', i:0}:{v:'zone', z:z.key}); }
-function misOpen(id){ if(GV) return true; const m=MIS[id]; if(m.loai==='train') return true; if(!trained()) return false; if(m.loai==='lab'){ const k=G.vdOrder.indexOf(id); return k===0 || !!S.done[G.vdOrder[k-1]]; } return true; }
+function zoneOpen(z){ return GV || z.key==='train' || z.tk || z.st || trained(); }
+const zDone = z => z.st ? z.ids.filter(own).length : z.tk ? z.ids.filter(id=>S.tk&&S.tk[id]).length : z.ids.filter(id=>S.done[id]).length;
+function openZone(k){ const z=ZONES.find(x=>x.key===k); if(!zoneOpen(z)){ toast('Hoàn thành Phòng Mô Phỏng trước'); return; } go(z.st?{v:'st', k:0}:z.tk?{v:'design', i:0}:{v:'zone', z:z.key}); }
+function misOpen(id){ if(GV) return true; const m=MIS[id]; if(m.loai==='train') return true; if(!trained()) return false; if(S.done[id]) return true; if(m.loai==='lab'){ const k=G.vdOrder.indexOf(id); return k===0 || !!S.done[G.vdOrder[k-1]]; } return true; }
 const needCards = m => [...new Set(m.steps.flatMap(s=>s.codes))];
 
 // ---------- màn hình chính
 let VIEW = { v:'map' };
 function go(v){ VIEW=v; render(); window.scrollTo(0,0); }
-function render(){ hud(); dStop(); const a=$('#app'); ({map:vMap, zone:vZone, cards:vCards, mis:vMis, design:vDesign, so:vSo}[VIEW.v]||vMap)(a); }
+function render(){ hud(); dStop(); const a=$('#app'); ({map:vMap, zone:vZone, cards:vCards, mis:vMis, design:vDesign, so:vSo, st:vST}[VIEW.v]||vMap)(a); }
 function vMap(a){
   const tot=G.missions.length, fixed=Object.keys(S.done).length;
-  const next=!trained()?'Bắt đầu ở <b>Phòng Mô Phỏng</b>: bấm vào mũi tàu (nhãn <b>Mô phỏng</b>). <b>Xưởng Thiết Kế</b> (máy chiếu hologram ở đuôi tàu) mở sẵn để bạn luyện dựng hình.':fixed===tot?'Cả 42 mô-đun đã chạy. Tàu sẵn sàng tiếp tục hành trình!':'Bộ phận nháy đỏ, toé lửa là khoang còn hỏng – kéo để xoay tàu. Thẻ huyền thoại ở <b>Phòng Tách Lớp</b> giúp mở các khoang khó. Muốn vẽ hình cho chuẩn? Ghé <b>Xưởng Thiết Kế</b>.';
+  const next=!trained()?'Bắt đầu ở <b>Phòng Mô Phỏng</b>: bấm vào mũi tàu (nhãn <b>Mô phỏng</b>). <b>Xưởng Thiết Kế</b> (máy chiếu hologram ở đuôi tàu) mở sẵn để bạn luyện dựng hình.':fixed===tot?'Cả '+tot+' mô-đun đã chạy. Tàu sẵn sàng tiếp tục hành trình!':'Bộ phận nháy đỏ, toé lửa là khoang còn hỏng – kéo để xoay tàu. Bài được xếp theo bốn kì: giữa HKI → cuối HKI → giữa HKII → cuối HKII. Thẻ huyền thoại lấy ở <b>Sổ Tay Bài Toán Phụ</b>. Muốn vẽ hình cho chuẩn? Ghé <b>Xưởng Thiết Kế</b>.';
   a.innerHTML = `
   <div class="row" style="margin-top:8px"><div><div class="eyebrow">Nhật ký sửa chữa · năm 2187</div><h1 style="font-size:clamp(24px,4vw,36px)">Khởi động lại Lõi Suy Luận</h1></div><span class="sp"></span><button class="btn sm amb" id="bSo">Sổ cách giải (${soCount()})</button><button class="btn sm" id="bStory">Xem lại cốt truyện</button></div>
   <div class="bar" style="max-width:420px;margin-top:8px"><i style="width:${fixed/tot*100}%"></i></div>
@@ -547,27 +571,70 @@ function shipSVG(){
   const stat={}; ZONES.forEach(z=>{ stat[z.key]={ d:zDone(z), n:z.ids.length, open:zoneOpen(z) }; });
   return shipArt(stat);
 }
-function vZone(a){
-  const z=ZONES.find(x=>x.key===VIEW.z);
-  a.innerHTML = `<div class="row" style="margin-top:8px"><button class="btn sm" id="back">← Sơ đồ tàu</button></div>
-  <div style="margin-top:10px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center"><span class="zicon" style="width:56px;height:56px">${ZICON[z.key]}</span><div><div class="eyebrow">${z.key==='lab'?'Phòng thí nghiệm':z.key==='train'?'Huấn luyện':'Khoang '+z.so}</div><h2 style="font-size:28px">${z.ten}</h2></div></div><div><p class="muted" style="margin:4px 0 0;max-width:70ch">${esc(z.sub)}${z.mota?' · Mô hình: <span class="math">'+esc(z.mota)+'</span>':''}</p></div>
-  ${z.key==='lab'?say('Mỗi ví dụ mẫu ở đây, khi sửa xong, máy quét sẽ bóc lớp hình và trả về một <b>bản thiết kế huyền thoại</b> – thẻ B. Các khoang khác cần những thẻ này.'):''}
-  ${z.key==='train'?say('Đây là bài tập mô phỏng. Tôi sẽ đi cùng bạn qua đủ 4 bước của Máy Lắp Ráp.'):''}
-  <div class="mlist">${z.ids.map(id=>{ const m=MIS[id], op=misOpen(id), d=S.done[id]; const miss=needCards(m).filter(c=>!own(c));
-    return `<button class="mcard" data-m="${id}" ${op?'':'aria-disabled="true"'} style="${op?'':'opacity:.5'}">
-      <span class="row"><span class="id">${m.loai==='lab'?'VD '+m.so+' · ':''}Bài ${id}</span><span class="sp"></span>${d?stars(d.stars):op?'<span class="tag">Hỏng</span>':'<span class="tag lock">Khoá</span>'}</span>
-      <span class="muted" style="font-size:12px">${esc(m.truong)} · ${esc(m.ky)}</span>
+function mcard(id, lab){ const m=MIS[id], op=misOpen(id), d=S.done[id], miss=needCards(m).filter(c=>!own(c));
+  return `<button class="mcard" data-m="${id}" ${op?'':'aria-disabled="true"'} style="${op?'':'opacity:.5'}">
+      <span class="row"><span class="id">${lab?'VD mẫu '+m.so+' · ':''}${tenBai(m)}</span><span class="sp"></span>${d?stars(d.stars):op?'<span class="tag">Hỏng</span>':'<span class="tag lock">Khoá</span>'}</span>
+      <span class="muted" style="font-size:12px">${m.id[0]==='V'?'Ví dụ trong sách · dùng từ '+esc(m.ky):esc(m.truong)+' · '+esc(m.ky)+(m.vd?' · sách: VD '+m.vd:'')}</span>
       <span class="kl">Linh kiện: ${esc(m.kl)}</span>
-      <span style="font-size:12px" class="${miss.length?'':'muted'}">${miss.length?'Thiếu thẻ: '+miss.map(badge).join(''):'Đủ thẻ để lắp ráp'}</span></button>`; }).join('')}</div>`;
+      <span style="font-size:12px" class="${miss.length?'':'muted'}">${miss.length?'Thiếu thẻ: '+miss.map(badge).join(''):'Đủ thẻ để lắp ráp'}</span></button>`; }
+function bindM(a){ a.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ if(!misOpen(b.dataset.m)){ toast(!trained()?'Hoàn thành Phòng Mô Phỏng trước':'Làm xong ví dụ mẫu trước đó ở Phòng Tách Lớp'); return;} startMission(b.dataset.m); }); }
+const kiTabs = (k, attr) => `<div class="kitabs" role="tablist" aria-label="Chọn kì">${G.ki.map((x,i)=>`<button role="tab" aria-selected="${i===k}" class="${i===k?'on':''}" ${attr}="${i}"><b>${x.ma}</b><span>${x.ten}</span></button>`).join('')}</div>`;
+function vZone(a){
+  const z=ZONES.find(x=>x.key===VIEW.z)||ZONES[0], ki=z.ki!==undefined;
+  const nhom=ki?[...G.mh.map((h,i)=>({ h, i, ids:z.ids.filter(id=>MIS[id].ch===i+1&&MIS[id].ky!=='vào 10') })), { ten10:true, ids:z.ids.filter(id=>MIS[id].ky==='vào 10') }].filter(g=>g.ids.length):[];
+  a.innerHTML = `<div class="row" style="margin-top:8px"><button class="btn sm" id="back">← Sơ đồ tàu</button></div>
+  ${ki?kiTabs(z.ki,'data-ki'):''}
+  <div style="margin-top:10px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center"><span class="zicon" style="width:56px;height:56px">${ZICON[z.key]}</span><div><div class="eyebrow">${z.key==='lab'?'Phòng thí nghiệm':z.key==='train'?'Huấn luyện':'Kì '+(z.ki+1)+'/4 · '+zDone(z)+'/'+z.ids.length+' mô-đun đã sửa'}</div><h2 style="font-size:28px">${z.ten}</h2></div></div><div><p class="muted" style="margin:4px 0 0;max-width:70ch">${esc(z.sub)}</p></div>
+  ${z.key==='lab'?say('Mỗi ví dụ mẫu ở đây, khi sửa xong, máy quét sẽ bóc lớp hình để lộ ra <b>bài toán phụ</b> nằm bên trong. Phát biểu và chứng minh đầy đủ nằm ở <b>Sổ Tay Bài Toán Phụ</b>.'):''}
+  ${z.key==='train'?say('Đây là bài tập mô phỏng. Tôi sẽ đi cùng bạn qua đủ 4 bước của Máy Lắp Ráp.'):''}
+  ${ki?`<div class="row" style="margin-top:10px"><button class="btn sm pri" id="toST">Sổ tay bài toán phụ của kì này</button></div>`+nhom.map(g=>`<section class="kinhom"><h3>${g.ten10?'Đề tuyển sinh vào lớp 10 Hà Nội':'Mô hình '+(g.i+1)+' – '+esc(g.h.ten)}</h3>
+    ${g.ten10?'':`<details class="mhd"><summary>Tính chất cần nhớ của mô hình</summary><p class="math">${esc(g.h.mota)}</p><ul class="math">${g.h.y.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`}
+    <div class="mlist">${g.ids.map(id=>mcard(id)).join('')}</div></section>`).join(''):`<div class="mlist">${z.ids.map(id=>mcard(id,z.key==='lab')).join('')}</div>`}`;
   $('#back').onclick=()=>go({v:'map'});
-  a.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ if(!misOpen(b.dataset.m)){ toast(MIS[b.dataset.m].loai==='lab'?'Làm xong ví dụ mẫu trước đó':'Hoàn thành Phòng Mô Phỏng trước'); return;} startMission(b.dataset.m); });
+  a.querySelectorAll('[data-ki]').forEach(b=>b.onclick=()=>go({v:'zone', z:'ch'+(+b.dataset.ki+1)}));
+  const t=$('#toST'); if(t) t.onclick=()=>go({v:'st', k:z.ki});
+  bindM(a);
+}
+// ---------- SỔ TAY BÀI TOÁN PHỤ (chia theo GHKI, CHKI, GHKII, CHKII)
+const ST = Object.fromEntries(G.st.map(e=>[e.id,e]));
+const STL = { chinh:'Bài toán phụ', mo:'Bài toán mở rộng', kt:'Kỹ thuật' };
+const stShuf = {}; // thứ tự đáp án của câu kiểm tra, giữ nguyên trong một lần mở
+function stEntry(e, open){
+  const c=e.the&&CARD[e.the], has=e.the&&own(e.the), ok=GV||(S.st&&S.st[e.id]);
+  if(e.hoi&&!stShuf[e.id]) stShuf[e.id]=shuf(e.hoi.a.map((_,i)=>i));
+  return `<details class="ste ${e.loai}" id="st-${e.id}" ${open?'open':''}><summary><span class="stl">${STL[e.loai]}${e.cha?' · từ '+esc(ST[e.cha].ten.toLowerCase()):''}</span><b>${esc(e.ten)}</b>${c?`<span class="tag ${has?'done':''}">${has?'✓ Có thẻ '+e.the:'Chưa có thẻ '+e.the}</span>`:''}</summary>
+    <div class="steb"><div class="stf">${e.hinh.map(h=>`<img src="img/${h}.png" alt="Hình vẽ: ${esc(e.ten)}" loading="lazy">`).join('')}</div>
+    <div class="stc"><p><span class="lab">DẤU HIỆU</span>${esc(e.dau)}</p><p class="math phb"><span class="lab">NỘI DUNG</span>${esc(e.de)}</p>
+      <details class="mhd"><summary>${e.quytrinh?'Quy trình ba bước':'Xem chứng minh'}</summary><ol class="${e.quytrinh?'':'math'}">${e.cm.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></details>
+      <p><span class="lab">GHI NHỚ</span>${esc(e.nx)}</p>
+      ${e.hoi?`<div class="sthoi"><b>${ok?'✓ Đã kiểm tra':'Kiểm tra nhanh'+(has?'':' – đúng thì nhận thẻ '+e.the)}</b><p class="math">${esc(e.hoi.q)}</p><div class="tkch">${stShuf[e.id].map((j,n)=>`<button class="tkopt ${ok&&j===0?'gvok':''}" data-st="${e.id}" data-j="${j}" ${ok?'disabled':''}><span class="k">${String.fromCharCode(65+n)}</span><span class="math">${esc(e.hoi.a[j])}</span>${ok&&j===0?'<span class="gvtag">✓ đúng</span>':''}</button>`).join('')}</div>${ok?`<p class="muted" style="margin:8px 0 0">${esc(e.hoi.e)}</p>`:''}</div>`:''}
+    </div></div></details>`; }
+function vST(a){
+  const k=VIEW.k||0, moi=G.st.filter(e=>e.ki===k), K=G.ki[k];
+  const ap=G.st.map(e=>({ e, ids:(G.ap[e.id]||[]).filter(id=>K.ky.includes(MIS[id].ky)) })).filter(x=>x.ids.length);
+  a.innerHTML=`<div class="row" style="margin-top:8px"><button class="btn sm" id="back">← Sơ đồ tàu</button><span class="sp"></span><span class="muted">Đã có ${G.cards.filter(c=>c.nhom==='B'&&own(c.id)).length}/${G.cards.filter(c=>c.nhom==='B').length} thẻ bài toán phụ</span></div>
+  <h2 style="font-size:28px;margin-top:10px">Sổ tay bài toán phụ</h2><p class="muted" style="margin:4px 0 0;max-width:70ch">Mỗi kì gồm hai phần: bài toán phụ bắt đầu dùng được từ kì đó, và các bài trong đề của kì đó có thể áp dụng.</p>
+  ${kiTabs(k,'data-k')}
+  <section class="kinhom"><h3>Dùng được từ ${K.ten.toLowerCase().replace(' i',' I').replace(' Ii',' II')}</h3>
+  ${moi.length?moi.map((e,i)=>stEntry(e, VIEW.e?VIEW.e===e.id:i===0)).join(''):`<div class="sobai">${say('Kì này không có bài toán phụ mới. Ôn lại ba bài toán phụ chính và luyện các bài áp dụng bên dưới.')}</div>`}</section>
+  <section class="kinhom"><h3>Áp dụng trong các bài ${K.ma}</h3>
+  ${ap.map(({e,ids})=>`<div class="stap"><div class="row"><b>${esc(e.ten)}</b>${e.ki!==k?`<button class="btn sm" data-e="${e.id}">Xem lại (${G.ki[e.ki].ma})</button>`:''}</div><div class="mlist">${ids.map(id=>mcard(id)).join('')}</div></div>`).join('')}</section>`;
+  $('#back').onclick=()=>go({v:'map'});
+  a.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>go({v:'st', k:+b.dataset.k}));
+  const mo=id=>{ go({v:'st', k:ST[id].ki, e:id}); const x=document.getElementById('st-'+id); if(x) x.scrollIntoView({block:'center'}); };
+  a.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>mo(b.dataset.e));
+  a.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{ const e=ST[b.dataset.st];
+    if(b.dataset.j!=='0'){ sBad(); b.classList.add('stsai'); b.disabled=true; b.insertAdjacentHTML('beforeend','<span class="gvtag stx">✗ chưa đúng</span>'); toast('Chưa đúng – đọc lại nội dung bài toán phụ'); return; }
+    const moi=!own(e.the); S.st=S.st||{}; S.st[e.id]=1; if(moi) S.cards[e.the]=(S.cards[e.the]||0)+1; S.gems+=10; save(); hud(); sWin(); toast(moi?'Nhận thẻ '+e.the+' và 10 tinh thể':'Đúng! +10 tinh thể');
+    const y=scrollY; VIEW.e=e.id; render(); scrollTo(0,y); });
+  bindM(a);
 }
 // ---------- bộ sưu tập
 function vCards(a){
   const f=VIEW.f||'all';
-  const groups=[['all','Tất cả'],['G','Góc'],['V','Tam giác vuông'],['N','Đường tròn'],['T','Tiếp tuyến'],['S','Đồng dạng'],['P','Song song'],['Q','Đồng quy'],['K','Đổi kết luận'],['B','Huyền thoại']];
+  const groups=[['all','Tất cả'],['G','Góc'],['V','Tam giác vuông'],['N','Đường tròn'],['T','Tiếp tuyến'],['S','Đồng dạng'],['P','Song song'],['Q','Đồng quy'],['K','Đổi kết luận'],['B','Bài toán phụ']];
   const list=G.cards.filter(c=>f==='all'||c.nhom===f);
-  a.innerHTML=`<div class="row" style="margin-top:8px"><button class="btn sm" id="back">← Sơ đồ tàu</button><span class="sp"></span><span class="muted">Đã có ${ownedCount()}/45 thẻ</span></div>
+  a.innerHTML=`<div class="row" style="margin-top:8px"><button class="btn sm" id="back">← Sơ đồ tàu</button><span class="sp"></span><span class="muted">Đã có ${ownedCount()}/${G.cards.length} thẻ</span></div>
   <h2 style="font-size:28px;margin-top:10px">Bộ sưu tập thẻ & pet tri thức</h2><p class="muted" style="margin:4px 0 0">Mỗi thẻ là một pet. Gắn đúng thẻ khi lắp ráp: pet xuất chiêu, lên <b>Cấp 2</b> sau ${PETS.XP[2]} lần, <b>Cấp 3</b> sau ${PETS.XP[3]} lần. Thẻ chia 4 bậc: Bậc 1 (góc, tam giác vuông), Bậc 2 (song song – Thales, đổi kết luận), Bậc 3 (đường tròn, tiếp tuyến, đồng dạng, đồng quy), Bậc 4 (bài toán phụ). Đã đạt Cấp 3: ${G.cards.filter(c=>own(c.id)&&pSt(c.id)===3&&c.nhom!=='B').length} pet.</p>
   <div class="row" style="margin-top:10px">${groups.map(([k,t])=>`<button class="btn sm ${k===f?'pri':''}" data-f="${k}">${t}</button>`).join('')}</div>
   <div class="cardsGrid">${list.map(c=>cardHTML(c,{hideMissing:true})).join('')}</div>`;
@@ -581,7 +648,7 @@ function showCard(id){
     <div class="eyebrow">${esc(c.nhomTen)} · ${c.doc?'không dùng trực tiếp':RARN[c.rar]}</div><h2>${c.id} – ${esc(c.ten)}</h2>
     <p style="margin:0"><b>Khi thấy:</b> <span class="math">${esc(c.khi)}</span></p>
     <p style="margin:0"><b>Rút ra:</b> <span class="math">${esc(c.ra)}</span></p>
-    ${has?(()=>{ const x=pXP(id), s=pSt(id), nx=s<3?PETS.XP[s+1]:null; return `<div class="pcard"><span class="pbig">${pSVG(id)}</span><div><div class="eyebrow">Pet · hệ ${PETS.info(id).he}</div><b style="font-family:var(--f-display);font-size:17px">${esc(pName(id))}</b><div class="muted" style="font-size:13px">${PETS.STAGE[s]}${nx?` · ${x}/${nx} lần xuất chiêu để lên cấp`:' · đã đạt cấp cao nhất'}</div>${nx?`<div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,(x-PETS.XP[s])/(nx-PETS.XP[s])*100)}%"></i></div>`:''}${buddyId()===id?'<div class="tag done" style="margin-top:8px;display:inline-block">Đang đồng hành</div>':'<button class="btn sm" id="bud" style="margin-top:8px">Chọn làm pet đồng hành</button>'}</div></div>`; })()+`<p class="muted" style="margin:0">Bạn có ${S.cards[id]} thẻ này. Gắn đúng thẻ khi lắp ráp chứng minh, pet sẽ xuất chiêu và lớn lên.</p>`:c.nhom==='B'?`<p class="muted" style="margin:0">Thẻ huyền thoại: nhận ở Phòng Thí Nghiệm Tách Lớp.</p>`:`<p class="muted" style="margin:0">Chưa có. In ngay với 30 tinh thể, hoặc mở gói thẻ.</p>`}
+    ${has?(()=>{ const x=pXP(id), s=pSt(id), nx=s<3?PETS.XP[s+1]:null; return `<div class="pcard"><span class="pbig">${pSVG(id)}</span><div><div class="eyebrow">Pet · hệ ${PETS.info(id).he}</div><b style="font-family:var(--f-display);font-size:17px">${esc(pName(id))}</b><div class="muted" style="font-size:13px">${PETS.STAGE[s]}${nx?` · ${x}/${nx} lần xuất chiêu để lên cấp`:' · đã đạt cấp cao nhất'}</div>${nx?`<div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,(x-PETS.XP[s])/(nx-PETS.XP[s])*100)}%"></i></div>`:''}${buddyId()===id?'<div class="tag done" style="margin-top:8px;display:inline-block">Đang đồng hành</div>':'<button class="btn sm" id="bud" style="margin-top:8px">Chọn làm pet đồng hành</button>'}</div></div>`; })()+`<p class="muted" style="margin:0">Bạn có ${S.cards[id]} thẻ này. Gắn đúng thẻ khi lắp ráp chứng minh, pet sẽ xuất chiêu và lớn lên.</p>`:c.nhom==='B'?`<p class="muted" style="margin:0">Thẻ huyền thoại: trả lời đúng câu kiểm tra trong Sổ Tay Bài Toán Phụ, hoặc sửa xong ví dụ mẫu ở Phòng Tách Lớp.</p>`:`<p class="muted" style="margin:0">Chưa có. In ngay với 30 tinh thể, hoặc mở gói thẻ.</p>`}
     <div class="row">${!has&&c.nhom!=='B'?`<button class="btn amb" id="pr">In thẻ (30)</button>`:''}<button class="btn" id="cl">Đóng</button></div></div></div>`);
   $('#cl').onclick=closeOv; const p=$('#pr'); if(p) p.onclick=()=>{ if(printCard(id)){ closeOv(); render(); } };
   const bd=$('#bud'); if(bd) bd.onclick=()=>{ S.buddy=id; save(); sOk(); toast(pName(id)+' đã thành pet đồng hành'); showCard(id); render(); };
@@ -610,10 +677,10 @@ function shop(){
 // ---------- cốt truyện
 const STORY = [
   `<div class="eyebrow">Năm 2187</div><div class="big">TINH HẠM ORTHOS</div><p>Orthos là trạm nghiên cứu hình học lớn nhất Thiên hà Euclid. Đêm qua, một cơn bão từ quét qua thân tàu.</p>`,
-  `<p>Cơn bão xoá sạch <b>Lõi Suy Luận</b>. 42 mô-đun ngừng hoạt động – mỗi mô-đun vốn chạy bằng một chứng minh hình học. Kho <b>thẻ tri thức</b> của tàu bị thổi tung khắp các khoang.</p>`,
+  `<p>Cơn bão xoá sạch <b>Lõi Suy Luận</b>. ${G.missions.length} mô-đun ngừng hoạt động – mỗi mô-đun vốn chạy bằng một chứng minh hình học. Kho <b>thẻ tri thức</b> của tàu bị thổi tung khắp các khoang.</p>`,
   say('Chào kỹ sư tập sự! Tôi là PÔLYA-7, trợ lý sửa chữa. Bạn là người duy nhất còn thức. Hãy thu thập thẻ tri thức, nạp vào <b>Máy Lắp Ráp</b> và chế tạo lại từng linh kiện.'),
   say('Máy chạy theo giao thức 4 bước: <b>Quét đề</b> (GT – KL) → <b>Nạp nguyên liệu</b> (chọn thẻ có ích, loại thẻ thừa) → <b>Lắp ráp</b> (gắn đúng thẻ vào từng khâu chứng minh) → <b>Kiểm định</b>. Nạp nhầm thẻ, máy sẽ nóng lên và linh kiện kém chất lượng hơn.'),
-  say('Bạn có sẵn bộ thẻ cơ bản: Góc (G), Tam giác vuông (V), Song song (P), Đổi kết luận (K). Thẻ Đường tròn, Tiếp tuyến, Đồng dạng, Đồng quy phải in thêm ở <b>Máy in thẻ</b>. Còn 7 thẻ huyền thoại (B) chỉ có ở Phòng Thí Nghiệm Tách Lớp. Bắt đầu với Phòng Mô Phỏng nhé! Bật <b>Nhạc</b> ở góc trên nếu bạn muốn nghe nhạc nền.'),
+  say('Bạn có sẵn bộ thẻ cơ bản: Góc (G), Tam giác vuông (V), Song song (P), Đổi kết luận (K). Thẻ Đường tròn, Tiếp tuyến, Đồng dạng, Đồng quy phải in thêm ở <b>Máy in thẻ</b>. Còn 7 thẻ huyền thoại (B) lấy ở <b>Sổ Tay Bài Toán Phụ</b>. Các bài xếp theo trình tự năm học: giữa HKI, cuối HKI, giữa HKII, cuối HKII. Bắt đầu với Phòng Mô Phỏng nhé! Bật <b>Nhạc</b> ở góc trên nếu bạn muốn nghe nhạc nền.'),
 ];
 function story(i){
   overlay(`${SCENE[i]}<div class="story">${STORY[i]}</div><div class="row"><span class="muted">${i+1}/${STORY.length}</span><span class="sp"></span>${i<STORY.length-1?`<button class="btn pri" id="nx">Tiếp</button>`:`<button class="btn pri" id="nx">Vào tàu</button>`}</div>`);
@@ -714,6 +781,7 @@ function dLog(){ const pb=DZ.pb, box=$('#tklog'), sw=S.sw||'ggm';
 
 // ---------- NHIỆM VỤ
 let M=null; // trạng thái nhiệm vụ đang chạy
+const veDau = () => M.from || { v:'zone', z:'ch'+(G.ki.findIndex(k=>k.ky.includes(M.m.ky))+1) };
 function startMission(id){
   const m=MIS[id];
   const miss=needCards(m).filter(c=>!own(c));
@@ -721,14 +789,15 @@ function startMission(id){
     overlay(`<div class="eyebrow">Kiểm tra kho trước khi lắp ráp</div><h2>Thiếu ${miss.length} thẻ</h2>
       ${say('Máy cần đủ thẻ cho từng khâu chứng minh. Bạn còn thiếu: '+miss.map(c=>badge(c)+' '+esc(CARD[c].ten)).join(', ')+'.')}
       <div class="row">${miss.filter(c=>CARD[c].nhom!=='B').map(c=>`<button class="btn amb sm" data-pr="${c}">In ${c} (30)</button>`).join('')}
-      ${miss.some(c=>CARD[c].nhom==='B')?`<span class="muted">Thẻ B lấy ở Phòng Thí Nghiệm Tách Lớp.</span>`:''}</div>
-      <div class="row"><button class="btn" id="sh">Mở Máy in thẻ</button><span class="sp"></span><button class="btn" id="cl">Để sau</button></div>`);
+      ${miss.some(c=>CARD[c].nhom==='B')?`<span class="muted">Thẻ B lấy ở Sổ Tay Bài Toán Phụ.</span>`:''}</div>
+      <div class="row"><button class="btn" id="sh">Mở Máy in thẻ</button>${miss.some(c=>CARD[c].nhom==='B')?'<button class="btn amb" id="ms">Mở sổ tay</button>':''}<span class="sp"></span><button class="btn" id="cl">Để sau</button></div>`);
     $('#cl').onclick=closeOv; $('#sh').onclick=shop;
+    const ms=$('#ms'); if(ms) ms.onclick=()=>{ const e=ST[miss.find(c=>CARD[c].nhom==='B')]; closeOv(); go({v:'st', k:e.ki, e:e.id}); };
     document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{ if(printCard(b.dataset.pr)) startMission(id); });
     return;
   }
   closeOv();
-  M={ id, m, step:1, heat:0, sel:m.inputs.map(()=>null), checked:false, cur:0, filled:m.steps.map(()=>[]), tab:'all', deepPick:null, boost:null };
+  M={ id, m, from:VIEW.v==='mis'?null:{...VIEW}, step:1, heat:0, sel:m.inputs.map(()=>null), checked:false, cur:0, filled:m.steps.map(()=>[]), tab:'all', deepPick:null, boost:null };
   go({v:'mis'});
 }
 const STEPS=['Quét đề','Nạp nguyên liệu','Lắp ráp','Kiểm định'];
@@ -738,12 +807,12 @@ function vMis(a){
   a.innerHTML=`<div class="row" style="margin-top:8px"><button class="btn sm" id="back">← Rời máy</button>${GV?'<button class="btn sm amb" id="gvk">Đáp án GV</button>':''}<span class="sp"></span>
     <div class="steps">${STEPS.map((s,i)=>`<span class="${i+1===M.step?'on':i+1<M.step?'dn':''}">${i+1}. ${s}</span>`).join('')}</div></div>
   <div class="mission">
-    <div class="holo"><div class="eyebrow">${m.loai==='lab'?'Ví dụ mẫu '+m.so:m.loai==='train'?'Mô phỏng':'Mô-đun'} · Bài ${m.id}</div>
+    <div class="holo"><div class="eyebrow">${m.loai==='lab'?'Ví dụ mẫu '+m.so:m.loai==='train'?'Mô phỏng':'Mô-đun'} · ${tenBai(m)}</div>
       <img src="${m.hinh}" alt="Hình vẽ bài ${m.id}" loading="lazy">
       <div class="de">${deHTML}</div></div>
     <div class="machine"><div class="gvnote">Chuỗi chứng minh trong máy chỉ là <b>một trong các hướng làm gợi ý</b>. Em có cách khác thì ưu tiên <b>lưu lại cách của em</b> vào Sổ cách giải.</div><div id="mc"></div></div>
   </div>`;
-  $('#back').onclick=()=>{ M=null; go({v:'zone', z: m.loai==='lab'?'lab':m.loai==='train'?'train':'ch'+m.ch}); };
+  $('#back').onclick=()=>{ const v=veDau(); M=null; go(v); };
   const gk=$('#gvk'); if(gk) gk.onclick=()=>gvKey(m);
   ({1:mStep1,2:mStep2,3:mStep3,4:mStep4})[M.step]($('#mc'));
 }
@@ -822,16 +891,16 @@ function altSave(){ S.alt=S.alt||{}; S.alt[M.id]={ lines:M.alt.lines, sent:M.alt
 // ---------- Sổ cách giải của học sinh
 function soAdd(id, A){ S.so=S.so||{}; (S.so[id]=S.so[id]||[]).push({ lines:A.lines.map(x=>({cm:x.cm, ld:x.ld, cards:x.cards.slice()})), self:A.self||null, t:Date.now() }); save(); }
 const soCount = () => Object.values(S.so||{}).reduce((n,a)=>n+a.length,0);
-const soText = (id,e,k) => 'Bài '+id+' – cách '+(k+1)+' của em\n'+e.lines.map((x,i)=>(i+1)+'. '+x.cm+'  |  '+[x.cards.join(', '),x.ld].filter(Boolean).join('; ')).join('\n');
+const soText = (id,e,k) => tenBai(MIS[id])+' – cách '+(k+1)+' của em\n'+e.lines.map((x,i)=>(i+1)+'. '+x.cm+'  |  '+[x.cards.join(', '),x.ld].filter(Boolean).join('; ')).join('\n');
 function vSo(a){
   const ids=Object.keys(S.so||{}).filter(id=>(S.so[id]||[]).length&&MIS[id]).sort((x,y)=>G.missions.indexOf(MIS[x])-G.missions.indexOf(MIS[y]));
   a.innerHTML=`<div class="row" style="margin-top:8px"><button class="btn sm" id="back">← Sơ đồ tàu</button><span class="sp"></span><span class="muted">${soCount()} cách đã lưu</span></div>
   <h2 style="font-size:28px;margin-top:10px">Sổ cách giải của em</h2>
   <div class="gvnote">${'Chuỗi chứng minh trong máy chỉ là <b>một trong các hướng làm gợi ý</b>. Em có cách khác thì ưu tiên <b>lưu lại cách của em</b> vào Sổ cách giải.'}</div>
-  ${ids.length?ids.map(id=>{ const m=MIS[id]; return `<section class="sobai"><div class="eyebrow">Bài ${id} · ${esc(m.truong)}</div><h3 style="margin:2px 0 8px">${esc(m.kl)}</h3>
+  ${ids.length?ids.map(id=>{ const m=MIS[id]; return `<section class="sobai"><div class="eyebrow">${tenBai(m)} · ${esc(m.truong)}</div><h3 style="margin:2px 0 8px">${esc(m.kl)}</h3>
     ${S.so[id].map((e,k)=>`<div class="soe"><div class="row"><b>Cách ${k+1}</b><span class="muted" style="font-size:12.5px">${new Date(e.t).toLocaleDateString('vi-VN')}${e.self==='dung'?' · em tự kiểm tra: đúng':e.self==='sua'?' · cần sửa lại':''}</span><span class="sp"></span><button class="btn sm" data-cp="${id}:${k}">Chép</button><button class="btn sm" data-rm="${id}:${k}">Xoá</button></div>
       <ol>${e.lines.map(x=>`<li><span class="math">${esc(x.cm)}</span><br><span class="muted">Lý do: ${esc(x.ld)}</span> ${x.cards.map(badge).join('')}</li>`).join('')}</ol></div>`).join('')}
-    <div class="row"><span class="sp"></span><button class="btn sm" data-go="${id}">Mở bài ${id}</button></div></section>`; }).join('')
+    <div class="row"><span class="sp"></span><button class="btn sm" data-go="${id}">Mở ${tenBai(m).toLowerCase()}</button></div></section>`; }).join('')
    :`<div class="sobai">${say('Sổ còn trống. Khi lắp ráp, chọn <b>Cách của em</b> ở bước 3, gõ chuỗi chứng minh của mình rồi bấm <b>Lưu vào Sổ cách giải</b>. Mỗi bài lưu được nhiều cách.')}</div>`}
   <textarea id="cptxt" hidden readonly rows="5" style="width:100%"></textarea>`;
   $('#back').onclick=()=>go({v:'map'});
@@ -880,7 +949,7 @@ function mStep3Em(el, modeBar){
     if(A.self==='sua'){ A.sent=false; altSave(); toast('Mở lại để sửa'); } else { M.altDone=true; sOk(); } render(); });
   const sv=$('#sosave'); if(sv) sv.onclick=()=>{ soAdd(M.id, A); A.saved=true; altSave(); sOk(); toast('Đã lưu vào Sổ cách giải'); render(); };
   const ag=$('#again'); if(ag) ag.onclick=()=>{ M.alt=null; if(S.alt) delete S.alt[M.id]; save(); altInit(); render(); };
-  const cp=$('#copy'); if(cp) cp.onclick=()=>{ const txt='Bài '+M.id+' – cách của em\n'+A.lines.map((x,i)=>(i+1)+'. '+x.cm+'  |  '+[x.cards.join(', '),x.ld].filter(Boolean).join('; ')).join('\n');
+  const cp=$('#copy'); if(cp) cp.onclick=()=>{ const txt=tenBai(M.m)+' – cách của em\n'+A.lines.map((x,i)=>(i+1)+'. '+x.cm+'  |  '+[x.cards.join(', '),x.ld].filter(Boolean).join('; ')).join('\n');
     const done=()=>toast('Đã chép – dán gửi giáo viên'); try{ navigator.clipboard.writeText(txt).then(done,()=>{ $('#cptxt').hidden=false; $('#cptxt').select(); }); }catch(e){ $('#cptxt').hidden=false; } $('#cptxt').value=txt; };
   keep();
 }
@@ -936,9 +1005,9 @@ function finish(){
     ${newB.length?`<div class="eyebrow">Bản thiết kế huyền thoại</div><div class="pack">${newB.map(id=>cardHTML(CARD[id],{noCount:true})).join('')}</div>`:''}
     ${!m.layer&&boostOwned.length?say('Linh kiện này dùng cấu trúc của '+boostOwned.map(badge).join(' ')+' – bản thiết kế bạn đã có.'):''}
     ${(S.so&&S.so[m.id]&&S.so[m.id].length)?say('Em đã lưu '+S.so[m.id].length+' cách của mình cho bài này trong Sổ cách giải.'):`<div class="gvnote">Đây chỉ là một trong các hướng làm gợi ý. Em còn cách khác? <button class="btn sm amb" id="myway">Ghi cách của em</button></div>`}
-    ${Object.keys(S.done).length===G.missions.length?say('Cả 42 mô-đun đã chạy. Lõi Suy Luận khởi động lại – ORTHOS tiếp tục hành trình. Cảm ơn kỹ sư!'):''}
+    ${Object.keys(S.done).length===G.missions.length?say('Cả '+G.missions.length+' mô-đun đã chạy. Lõi Suy Luận khởi động lại – ORTHOS tiếp tục hành trình. Cảm ơn kỹ sư!'):''}
     <div class="row"><span class="sp"></span><button class="btn pri" id="ok">Về khoang</button></div>`, !!m.layer);
-  $('#ok').onclick=()=>{ closeOv(); const z=m.loai==='lab'?'lab':m.loai==='train'?'train':'ch'+m.ch; M=null; go({v:'zone', z}); };
+  $('#ok').onclick=()=>{ closeOv(); const v=veDau(); M=null; go(v); };
   const mw=$('#myway'); if(mw) mw.onclick=()=>{ closeOv(); M.step=3; M.mode='em'; M.altDone=false; render(); };
 }
 
@@ -951,6 +1020,7 @@ function start(data){
   $('#home').onclick=()=>{ M=null; go({v:'map'}); };
   $('#home').onkeydown=e=>{ if(e.key==='Enter') $('#home').onclick(); };
   $('#bCards').onclick=()=>{ M=null; go({v:'cards'}); };
+  $('#bST').onclick=()=>{ M=null; go({v:'st', k:VIEW.v==='st'?VIEW.k:0}); };
   $('#bShop').onclick=shop;
   $('#bGV').onclick=gvPanel;
   $('#bSnd').onclick=()=>{ S.snd=!S.snd; save(); hud(); if(S.snd) sOk(); };

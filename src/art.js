@@ -87,7 +87,7 @@ const ZICON = {
   ch2:`<svg viewBox="0 0 48 48"><ellipse cx="24" cy="24" rx="19" ry="8" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="8" fill="none" stroke="#ffb547" stroke-width="2.4"/><circle cx="24" cy="24" r="2.5" fill="currentColor"/></svg>`,
   ch3:`<svg viewBox="0 0 48 48"><path d="M8 34 A16 16 0 0 1 40 34 Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 30 L36 10" stroke="#ffb547" stroke-width="3"/><path d="M6 40 h36" stroke="currentColor" stroke-width="2.4"/></svg>`,
   ch4:`<svg viewBox="0 0 48 48"><circle cx="20" cy="26" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M32 4 L32 44" stroke="#ffb547" stroke-width="2.4"/><circle cx="32" cy="26" r="2.8" fill="#ffb547"/></svg>`,
-  ch5:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8 24 h32" stroke="#ffb547" stroke-width="2.4"/><circle cx="24" cy="24" r="5" fill="currentColor" opacity=".7"/></svg>`,
+  ch5:`<svg viewBox="0 0 48 48"><path d="M10 6 h26 a3 3 0 0 1 3 3 v33 h-26 a4 4 0 0 1 -4 -4 v-28 a4 4 0 0 1 1 -4 Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 38 a4 4 0 0 1 4 -4 h26" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M17 27 L24 13 L31 27 Z M20.500 20 h7" fill="none" stroke="#ffb547" stroke-width="2.4"/></svg>`,
 };
 // trạm Orthos – mỗi khoang là một con tàu vẽ tay nét mực, màu pastel
 const INK='#2a2533';
@@ -176,7 +176,7 @@ function shipBody(mode){ mode=mode||'ok'; if(SNAP[mode]===undefined) SNAP[mode]=
 function shipArt(stat){
   // [tâm nhãn x, y, điểm neo x, y]
   const L = { ch4:[480,30,500,72], ch1:[150,92,150,166], ch5:[290,388,300,248], ch2:[620,392,612,308], ch3:[820,30,750,70], lab:[860,388,800,322], train:[860,124,880,180] };
-  const NAME = { train:'Mô phỏng', lab:'Tách lớp', ch1:'K1 · Động cơ', ch2:'K2 · Trung tuyến', ch3:'K3 · Quan sát', ch4:'K4 · Tiếp tuyến', ch5:'K5 · Đường kính' };
+  const NAME = { train:'Mô phỏng', lab:'Tách lớp', ch1:'Giữa HKI', ch2:'Cuối HKI', ch3:'Giữa HKII', ch4:'Cuối HKII', ch5:'Sổ tay' };
   const puff=(x,y)=>`<g class="puff"><circle cx="${x}" cy="${y}" r="8" fill="#ffb35c" ${ST}/><circle cx="${x+9}" cy="${y-6}" r="6" fill="#ffb35c" ${ST}/><circle cx="${x+8}" cy="${y+6}" r="5" fill="#ffd0a0" ${ST}/></g>`;
   const star=(x,y,r,c)=>`<path class="twk" d="M${x} ${y-r} Q${x} ${y} ${x+r} ${y} Q${x} ${y} ${x} ${y+r} Q${x} ${y} ${x-r} ${y} Q${x} ${y} ${x} ${y-r} Z" fill="${c}" stroke="${INK}" stroke-width="1.5"/>`;
   const lock=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-5 -2 v-4 a5 5 0 0 1 10 0 v4" fill="none" ${ST}/><rect x="-9" y="-2" width="18" height="14" rx="3" fill="#ffd34d" ${ST}/></g>`;
