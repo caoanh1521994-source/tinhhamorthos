@@ -1,6 +1,6 @@
 # Tinh hạm Orthos – quy ước khi sửa
 
-- `index.html` được sinh từ `src/` bằng `node src/mk.js` (ghép `src.html` + `data.js` + `sach.js` + three.js + `ship3d.js` + `art.js` + `design.js` + `pets.js`). Không sửa tay `index.html`.
+- `index.html` được sinh từ `src/` bằng `node src/mk.js` (ghép `src.html` + `data.js` + `sach.js` + three.js + `ship3d.js` + `art.js` + `design.js` + `pets.js` + `hinhthe.js`). Không sửa tay `index.html`.
 - Tàu 3D: `ship3d.js` vẽ tàu bằng code trước, rồi tải `models/orthos.glb` (dựng bằng `blender/orthos_ship.py`, sửa tay ở `blender/orthos.blend`) và thay vào nếu đủ 8 khoang. Quy ước trong glb: Empty có extras `zone`, `anchor`, `spin_ax`/`spin_v`, `flame_r`, `holo`; vật liệu theo tên (hull, plate, light, dark, glass, stripe, win, acc, holo). `src/gltf.js` sinh bằng `node src/mk-gltf.js`. Cần `t3/` (npm i three@0.150.1 esbuild) để build.
 - `data.js` chứa 42 bài cũ và 44 thẻ; từ 12/2026 sửa trực tiếp, **không chạy lại `export.js`** (sẽ ghi đè các sửa đổi theo sách mới).
 - `sach.js` là nội dung theo sách bản 12/2026: `G.ki` (bốn kì), `G.mh` (chín mô hình), 18 ví dụ mới (id dạng `V7.6` = Ví dụ 7.6), `G.st` (sổ tay bài toán phụ), `G.ap` (bài áp dụng của từng bài toán phụ), `G.vdOrder` (thứ tự phòng tách lớp). Thêm bài mới bằng `them(...)`; hình đặt ở `img/v<số>.png`, hình sổ tay ở `img/s.*.png`.
@@ -8,6 +8,7 @@
 - Gọi bài toán phụ bằng **tên**, không đánh số. Không dùng góc tạo bởi tiếp tuyến và dây (không có trong SGK; đã bỏ thẻ G3).
 - Lưu tiến độ: localStorage khoá `orthos-v1` (gems, cards, done, tk, xp, buddy, alt, so, sw, st, intro, snd, music); `st[id]=1` khi trả lời đúng câu kiểm tra trong sổ tay (nhận thẻ B tương ứng); `so[id]` là danh sách các cách giải học sinh tự lưu cho bài `id`.
 - Thẻ chia 4 bậc (trường `rar`): Bậc 1 G, V; Bậc 2 P, K; Bậc 3 N, T, S, Q; Bậc 4 B (bài toán phụ). Pet chỉ mang tên loài + mã thẻ (vd. "Cáo G1"), không đặt biệt danh theo kiến thức; pet lên Cấp 1–3 (mốc 3 và 8 lần xuất chiêu).
+- Hình minh hoạ trên thẻ (`hinhthe.js`): vẽ SVG từ toạ độ, mỗi thẻ 1–3 hình; xanh = đã biết ("Khi thấy"), vàng = "Rút ra". Thẻ B dùng ảnh trong sách. Thêm thẻ mới thì thêm hình.
 - Chế độ giáo viên: nút "Giáo viên" trên HUD. Chỉ lưu `TEACHER_HASH = SHA-256("tinhhamorthos:" + mật khẩu)`, **không bao giờ ghi mật khẩu dạng chữ vào repo**. Khi bật (lưu trong sessionStorage `orthos-gv`): mở mọi khoang/bài/thẻ, nút Đáp án GV, Điền đáp án (bước 2), Tự lắp (bước 3), đánh dấu lệnh đúng ở Xưởng Thiết Kế; `save()` không ghi gì, thoát ra thì đọc lại tiến độ cũ.
 - Chữ trong game, README, commit viết tiếng Việt.
 - Chuỗi chứng minh trong máy chỉ là **một trong các hướng làm gợi ý** (gọi là "chuỗi gợi ý", không gọi "chuỗi mẫu" trên giao diện). Luôn ưu tiên học sinh lưu lại cách của mình: "Cách của em" ở bước 3 → "Lưu vào Sổ cách giải" (mỗi bài lưu nhiều cách), xem/chép/xoá ở màn "Sổ cách giải".

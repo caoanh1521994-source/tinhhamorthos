@@ -6,7 +6,7 @@ Web game sưu tầm thẻ kiến thức – lắp ráp chứng minh hình học,
 - `img/` – hình vẽ của các bài
 - `models/orthos.glb` – mô hình tàu 3D dựng bằng Blender (game tải file này; không tải được thì dùng tàu vẽ bằng code)
 - `blender/` – `orthos.blend` (mở bằng Blender để sửa tàu) và `orthos_ship.py` (script dựng lại tàu từ đầu)
-- `src/` – mã nguồn: `src.html` (game), `art.js` (hình minh hoạ, nhạc), `ship3d.js` (tàu 3D), `gltf.js` (bộ đọc .glb), `design.js` (Xưởng Thiết Kế – dữ liệu dựng hình lấy từ trang Vehinhdong9), `pets.js` (44 pet tri thức, mỗi thẻ một pet), `data.js` (dữ liệu bài và thẻ), `sach.js` (nội dung theo sách bản 12/2026: bốn kì, chín mô hình, ví dụ mới, sổ tay)
+- `src/` – mã nguồn: `src.html` (game), `art.js` (hình minh hoạ, nhạc), `ship3d.js` (tàu 3D), `gltf.js` (bộ đọc .glb), `design.js` (Xưởng Thiết Kế – dữ liệu dựng hình lấy từ trang Vehinhdong9), `hinhthe.js` (hình minh hoạ trên thẻ), `pets.js` (44 pet tri thức, mỗi thẻ một pet), `data.js` (dữ liệu bài và thẻ), `sach.js` (nội dung theo sách bản 12/2026: bốn kì, chín mô hình, ví dụ mới, sổ tay)
 
 Xưởng Thiết Kế: người chơi chọn đúng lệnh dựng theo thứ tự cho 4 bài (1.1, 2.6, 3.3, 4.6), kéo thử điểm tự do, rồi trả lời câu hỏi quan sát; nhật ký dựng có cách làm trên GeoGebra và Sketchpad.
 

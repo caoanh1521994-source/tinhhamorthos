@@ -354,6 +354,14 @@ body.gv .hud{box-shadow:inset 0 -2px 0 #ffb547}
 .gvnote .btn{margin-left:6px}
 .sobai{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px}
 .soe{border-top:1px solid var(--line);padding:8px 0}.soe ol{margin:6px 0 0;padding-left:22px;line-height:1.55}.soe li{margin:4px 0}
+/* hình minh hoạ trên thẻ */
+.bigcard>*{min-width:0}
+.mhh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px;color:var(--muted)}.mhh b{font-size:15px;color:var(--ink)}.mhh i{display:inline-block;width:16px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}.mhh .x{background:var(--holo)}.mhh .v{background:var(--amber)}
+.mhg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin-top:6px}
+.mhg figure{margin:0;background:#0a1736;border:1px solid #23408a;border-radius:8px;padding:6px 8px 8px;text-align:center}
+.mhg svg,.mhg img{display:block;width:100%;max-width:320px;height:auto;margin:0 auto}.mhg img{background:#fff;border-radius:5px;padding:4px;max-height:230px;object-fit:contain}
+.mhg text{font:italic 15px var(--f-math);fill:#fff;text-anchor:middle;stroke:#0a1736;stroke-width:3px;paint-order:stroke}
+.mhg figcaption{font-size:14px;line-height:1.4;margin-top:4px}
 /* chia theo kì + sổ tay bài toán phụ */
 .kitabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .kitabs button{display:grid;align-content:center;gap:2px;justify-items:center;min-height:52px;padding:8px 6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer}
@@ -412,6 +420,9 @@ body.gv .hud{box-shadow:inset 0 -2px 0 #ffb547}
 </script>
 <script>
 /*PETS*/
+</script>
+<script>
+/*HINHTHE*/
 </script>
 <script>
 (() => {
@@ -648,8 +659,9 @@ function showCard(id){
     <div class="eyebrow">${esc(c.nhomTen)} · ${c.doc?'không dùng trực tiếp':RARN[c.rar]}</div><h2>${c.id} – ${esc(c.ten)}</h2>
     <p style="margin:0"><b>Khi thấy:</b> <span class="math">${esc(c.khi)}</span></p>
     <p style="margin:0"><b>Rút ra:</b> <span class="math">${esc(c.ra)}</span></p>
-    ${has?(()=>{ const x=pXP(id), s=pSt(id), nx=s<3?PETS.XP[s+1]:null; return `<div class="pcard"><span class="pbig">${pSVG(id)}</span><div><div class="eyebrow">Pet · hệ ${PETS.info(id).he}</div><b style="font-family:var(--f-display);font-size:17px">${esc(pName(id))}</b><div class="muted" style="font-size:13px">${PETS.STAGE[s]}${nx?` · ${x}/${nx} lần xuất chiêu để lên cấp`:' · đã đạt cấp cao nhất'}</div>${nx?`<div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,(x-PETS.XP[s])/(nx-PETS.XP[s])*100)}%"></i></div>`:''}${buddyId()===id?'<div class="tag done" style="margin-top:8px;display:inline-block">Đang đồng hành</div>':'<button class="btn sm" id="bud" style="margin-top:8px">Chọn làm pet đồng hành</button>'}</div></div>`; })()+`<p class="muted" style="margin:0">Bạn có ${S.cards[id]} thẻ này. Gắn đúng thẻ khi lắp ráp chứng minh, pet sẽ xuất chiêu và lớn lên.</p>`:c.nhom==='B'?`<p class="muted" style="margin:0">Thẻ huyền thoại: trả lời đúng câu kiểm tra trong Sổ Tay Bài Toán Phụ, hoặc sửa xong ví dụ mẫu ở Phòng Tách Lớp.</p>`:`<p class="muted" style="margin:0">Chưa có. In ngay với 30 tinh thể, hoặc mở gói thẻ.</p>`}
-    <div class="row">${!has&&c.nhom!=='B'?`<button class="btn amb" id="pr">In thẻ (30)</button>`:''}<button class="btn" id="cl">Đóng</button></div></div></div>`);
+    ${HINHTHE.html(id)}
+    ${has?(()=>{ const x=pXP(id), s=pSt(id), nx=s<3?PETS.XP[s+1]:null; return `<div class="pcard"><span class="pbig">${pSVG(id)}</span><div><div class="eyebrow">Pet · hệ ${PETS.info(id).he}</div><b style="font-family:var(--f-display);font-size:17px">${esc(pName(id))}</b><div class="muted" style="font-size:13px">${PETS.STAGE[s]}${nx?` · ${x}/${nx} lần xuất chiêu để lên cấp`:' · đã đạt cấp cao nhất'}</div>${nx?`<div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,(x-PETS.XP[s])/(nx-PETS.XP[s])*100)}%"></i></div>`:''}${buddyId()===id?'<div class="tag done" style="margin-top:8px;display:inline-block">Đang đồng hành</div>':'<button class="btn sm" id="bud" style="margin-top:8px">Chọn làm pet đồng hành</button>'}</div></div>`; })()+`<p class="muted" style="margin:0">Bạn có ${S.cards[id]||0} thẻ này. Gắn đúng thẻ khi lắp ráp chứng minh, pet sẽ xuất chiêu và lớn lên.</p>`:c.nhom==='B'?`<p class="muted" style="margin:0">Thẻ huyền thoại: trả lời đúng câu kiểm tra trong Sổ Tay Bài Toán Phụ, hoặc sửa xong ví dụ mẫu ở Phòng Tách Lớp.</p>`:`<p class="muted" style="margin:0">Chưa có. In ngay với 30 tinh thể, hoặc mở gói thẻ.</p>`}
+    <div class="row">${!has&&c.nhom!=='B'?`<button class="btn amb" id="pr">In thẻ (30)</button>`:''}<button class="btn" id="cl">Đóng</button></div></div></div>`, true);
   $('#cl').onclick=closeOv; const p=$('#pr'); if(p) p.onclick=()=>{ if(printCard(id)){ closeOv(); render(); } };
   const bd=$('#bud'); if(bd) bd.onclick=()=>{ S.buddy=id; save(); sOk(); toast(pName(id)+' đã thành pet đồng hành'); showCard(id); render(); };
 }
